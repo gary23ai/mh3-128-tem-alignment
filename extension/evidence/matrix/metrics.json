@@ -1,0 +1,140 @@
+{
+  "nominal": {
+    "fixed": {
+      "n": 40,
+      "images": 107,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 105,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "matrix": {
+      "n": 40,
+      "images": 111,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "slower": {
+    "fixed": {
+      "n": 40,
+      "images": 191,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 140,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "matrix": {
+      "n": 40,
+      "images": 169,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "reverse": {
+    "fixed": {
+      "n": 40,
+      "images": 116,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 112,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "matrix": {
+      "n": 40,
+      "images": 122,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "rotate": {
+    "fixed": {
+      "n": 40,
+      "images": 161,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 191,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "matrix": {
+      "n": 40,
+      "images": 158,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "memory": {
+    "fixed": {
+      "n": 40,
+      "images": 227,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 279,
+      "aligned": 34,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "matrix": {
+      "n": 40,
+      "images": 174,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "mixed": {
+    "fixed": {
+      "n": 40,
+      "images": 229,
+      "aligned": 39,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 254,
+      "aligned": 36,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "matrix": {
+      "n": 40,
+      "images": 166,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  }
+}

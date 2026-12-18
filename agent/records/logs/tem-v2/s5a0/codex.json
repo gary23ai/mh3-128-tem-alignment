@@ -1,0 +1,19 @@
+{
+ "utc": "2026-12-18T00:26:32+00:00",
+ "provider": "codex",
+ "model": [
+  "Codex CLI subscription default"
+ ],
+ "seconds": 6.3,
+ "usage": {
+  "input_tokens": 14148,
+  "cached_input_tokens": 12544,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 26,
+  "reasoning_output_tokens": 0
+ },
+ "request": "You are an online decision policy for local scientific replays only. No tools, file access, web, code execution or real instruments. Use only this supplied state. You control a simulated specimen stage after each new observation. Minimize frames to norm(q)<0.10 while avoiding oscillation and failures. Budget 8 frames. q is measured 2D residual tilt in degrees. A command u changes it by approximately +u but motion may be rotated, slow, lagged, or have a reversal deadband. last = previous actual command. gain,turn (degrees) and lag are one-step estimates from the last measured shift. fitLag is estimated jointly with the coupled matrix. Feedback noisy at ~0.02 degrees plus ~5% motion noise. Choose one exact action per case: M=online coupled ridge matrix with lag (strong prior default); F=direct -q; R=undo measured rotation and gain; L=compensate one-step lag; S=correct scalar gain; D=compensate ~0.095 deadband on reversal; X=1.12 times M. Commands capped at 3 degrees. Aim for one step to target. The numeric action is already computed. Use different decisions where warranted.\nRound 2. B = pooled physical response model estimated from ALL moves. predicted_error gives posterior expected residual degrees for each proposal under a limited family of plausible dynamics fitted to observations. recent lists pre-move residuals and executed commands. Treat M as default. Prefer B or another option if it gives a materially lower predicted error (>0.04) or brings a marginal case inside tolerance with good evidence. No D based on a single reversal. Avoid changing expert on weak noisy evidence. If M residual already well under .1 keep M.\nCurrent step 5. Cases:\n{\"6\":{\"q\":[-0.029,-0.056],\"last\":[0.154,0.002],\"gain\":0.54,\"turn\":-22.9,\"lag\":0.0,\"fitLag\":0.01,\"predicted_error\":{\"M\":0.011,\"F\":0.015,\"R\":0.047,\"L\":0.015,\"D\":0.015,\"S\":0.03,\"X\":0.007,\"B\":0.006},\"recent\":[{\"q\":[-0.77,0.15],\"u\":[1.123,-0.184]},{\"q\":[-0.113,-0.004],\"u\":[0.154,0.002]}],\"actions\":{\"M\":[0.04,0.056],\"F\":[0.029,0.056],\"R\":[0.009,0.116],\"L\":[0.029,0.056],\"D\":[0.029,0.056],\"S\":[0.053,0.104],\"X\":[0.045,0.063],\"B\":[0.045,0.068]}}}\nReturn only compact JSON {\"choices\":{\"id\":\"letter\",...},\"note\":\"single short policy summary in English\"}. Keys must be the exact case IDs. One single allowed uppercase letter per case. Include every ID. No markdown or tool use.",
+ "request_sha256": "78024a6c18dd3e5f2447adcc0fda3cc2ee888a0a8e2f4c5ff28d0661ea101f6e",
+ "answer": "{\"choices\":{\"6\":\"M\"},\"note\":\"Keep M when its predicted residual is well within tolerance.\"}",
+ "answer_sha256": "f9816e979c42942665f4a0eb31b592f9a8256ddf3e8e364b512517d7865dbfd0"
+}

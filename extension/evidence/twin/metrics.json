@@ -1,0 +1,114 @@
+{
+  "halo visible": {
+    "False": {
+      "n": 40,
+      "images": 111,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "True": {
+      "n": 40,
+      "images": 112,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "HAADF in (disk only)": {
+    "False": {
+      "n": 40,
+      "images": 107,
+      "aligned": 37,
+      "wrong": 0,
+      "handoff": 3
+    },
+    "True": {
+      "n": 40,
+      "images": 108,
+      "aligned": 37,
+      "wrong": 0,
+      "handoff": 3
+    }
+  },
+  "beta gain wrong x0.5": {
+    "False": {
+      "n": 40,
+      "images": 158,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "True": {
+      "n": 40,
+      "images": 133,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "atlas origin 6.6 deg wrong": {
+    "False": {
+      "n": 40,
+      "images": 157,
+      "aligned": 37,
+      "wrong": 0,
+      "handoff": 3
+    },
+    "True": {
+      "n": 40,
+      "images": 164,
+      "aligned": 36,
+      "wrong": 0,
+      "handoff": 3
+    }
+  },
+  "beta high": {
+    "False": {
+      "n": 40,
+      "images": 176,
+      "aligned": 39,
+      "wrong": 0,
+      "handoff": 1
+    },
+    "True": {
+      "n": 40,
+      "images": 137,
+      "aligned": 39,
+      "wrong": 0,
+      "handoff": 1
+    }
+  },
+  "unequal axes": {
+    "False": {
+      "n": 40,
+      "images": 177,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "True": {
+      "n": 40,
+      "images": 137,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "alpha low": {
+    "False": {
+      "n": 40,
+      "images": 191,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "True": {
+      "n": 40,
+      "images": 127,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  }
+}

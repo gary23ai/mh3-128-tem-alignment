@@ -1,0 +1,19 @@
+{
+ "utc": "2026-12-18T00:23:43+00:00",
+ "provider": "codex",
+ "model": [
+  "Codex CLI subscription default"
+ ],
+ "seconds": 6.38,
+ "usage": {
+  "input_tokens": 14060,
+  "cached_input_tokens": 12544,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 30,
+  "reasoning_output_tokens": 0
+ },
+ "request": "You are an online decision policy for local scientific replays only. No tools, file access, web, code execution or real instruments. Use only this supplied state. You control a simulated specimen stage after each new observation. Minimize frames to norm(q)<0.10 while avoiding oscillation and failures. Budget 8 frames. q is measured 2D residual tilt in degrees. A command u changes it by approximately +u but motion may be rotated, slow, lagged, or have a reversal deadband. last = previous actual command. gain,turn (degrees) and lag are one-step estimates from the last measured shift. fitLag is estimated jointly with the coupled matrix. Feedback noisy at ~0.02 degrees plus ~5% motion noise. Choose one exact action per case: M=online coupled ridge matrix with lag (strong prior default); F=direct -q; R=undo measured rotation and gain; L=compensate one-step lag; S=correct scalar gain; D=compensate ~0.095 deadband on reversal; X=1.12 times M. Commands capped at 3 degrees. Aim for one step to target. The numeric action is already computed. Use different decisions where warranted.\n\nCurrent step 5. Cases:\n{\"10\":{\"q\":[-0.002,-0.042],\"last\":[-0.465,0.248],\"gain\":0.8,\"turn\":8.5,\"lag\":0.4,\"fitLag\":0.21,\"actions\":{\"M\":[0.161,-0.032],\"F\":[0.002,0.042],\"R\":[0.011,0.052],\"L\":[0.314,-0.095],\"D\":[0.097,0.042],\"S\":[0.003,0.053],\"X\":[0.18,-0.036]}},\"15\":{\"q\":[0.115,0.056],\"last\":[0.176,0.161],\"gain\":0.95,\"turn\":-10.5,\"lag\":0.05,\"fitLag\":0.02,\"actions\":{\"M\":[-0.122,-0.087],\"F\":[-0.115,-0.056],\"R\":[-0.108,-0.08],\"L\":[-0.129,-0.067],\"D\":[-0.21,-0.151],\"S\":[-0.121,-0.059],\"X\":[-0.137,-0.097]}}}\nReturn only compact JSON {\"choices\":{\"id\":\"letter\",...},\"note\":\"single short policy summary in English\"}. Keys must be the exact case IDs. One single allowed uppercase letter per case. Include every ID. No markdown or tool use.",
+ "request_sha256": "db1f63c135b1d99521f6dde5522db4ef90c7c5104428e25f95fa70e2aaaf51c3",
+ "answer": "{\"choices\":{\"10\":\"M\",\"15\":\"R\"},\"note\":\"Account for lag and rotation while avoiding unnecessary overshoot.\"}",
+ "answer_sha256": "6325abb4021e00e33b08d9ebddf9e880c8ae13c7757275e1bf7f9bac52e168a9"
+}

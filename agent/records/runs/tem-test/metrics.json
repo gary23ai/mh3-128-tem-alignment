@@ -1,0 +1,94 @@
+{
+ "bank": {
+  "n": 72,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 72,
+  "false": 0,
+  "frames": 266,
+  "by_condition": {
+   "memory": 50,
+   "mixed": 50,
+   "nominal": 37,
+   "reverse": 37,
+   "rotate": 43,
+   "slower": 49
+  }
+ },
+ "fixed": {
+  "n": 72,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 72,
+  "false": 0,
+  "frames": 320,
+  "by_condition": {
+   "memory": 61,
+   "mixed": 75,
+   "nominal": 35,
+   "reverse": 37,
+   "rotate": 48,
+   "slower": 64
+  }
+ },
+ "joint": {
+  "n": 72,
+  "calls_for_actions": 110,
+  "actions": {
+   "L": 3,
+   "M": 71,
+   "R": 1,
+   "B": 30,
+   "X": 1,
+   "F": 4
+  },
+  "changed": 39,
+  "success": 72,
+  "false": 0,
+  "frames": 265,
+  "by_condition": {
+   "memory": 45,
+   "mixed": 51,
+   "nominal": 36,
+   "reverse": 38,
+   "rotate": 43,
+   "slower": 52
+  }
+ },
+ "matrix": {
+  "n": 72,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 72,
+  "false": 0,
+  "frames": 284,
+  "by_condition": {
+   "memory": 52,
+   "mixed": 51,
+   "nominal": 37,
+   "reverse": 39,
+   "rotate": 52,
+   "slower": 53
+  }
+ },
+ "minrisk": {
+  "n": 72,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 72,
+  "false": 0,
+  "frames": 255,
+  "by_condition": {
+   "memory": 41,
+   "mixed": 50,
+   "nominal": 35,
+   "reverse": 37,
+   "rotate": 42,
+   "slower": 50
+  }
+ }
+}

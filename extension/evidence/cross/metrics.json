@@ -1,0 +1,48 @@
+{
+  "rotated": {
+    "fixed": {
+      "n": 40,
+      "images": 142,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 176,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "guarded": {
+      "n": 40,
+      "images": 172,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "lagged": {
+    "fixed": {
+      "n": 40,
+      "images": 217,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 271,
+      "aligned": 32,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "guarded": {
+      "n": 40,
+      "images": 270,
+      "aligned": 33,
+      "wrong": 0,
+      "handoff": 0
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "nominal": {
+    "fixed": {
+      "n": 40,
+      "images": 114,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 113,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "guarded": {
+      "n": 40,
+      "images": 114,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "slow": {
+    "fixed": {
+      "n": 40,
+      "images": 183,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 145,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "guarded": {
+      "n": 40,
+      "images": 150,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "reversal": {
+    "fixed": {
+      "n": 40,
+      "images": 120,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 121,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "guarded": {
+      "n": 40,
+      "images": 120,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  },
+  "step change": {
+    "fixed": {
+      "n": 40,
+      "images": 163,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "adaptive": {
+      "n": 40,
+      "images": 137,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    },
+    "guarded": {
+      "n": 40,
+      "images": 139,
+      "aligned": 40,
+      "wrong": 0,
+      "handoff": 0
+    }
+  }
+}

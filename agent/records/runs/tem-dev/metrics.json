@@ -1,0 +1,99 @@
+{
+ "claude": {
+  "n": 18,
+  "calls_for_actions": 31,
+  "actions": {
+   "D": 3,
+   "M": 24,
+   "F": 1,
+   "X": 3
+  },
+  "changed": 7,
+  "success": 18,
+  "false": 0,
+  "frames": 67,
+  "by_condition": {
+   "memory": 13,
+   "mixed": 14,
+   "nominal": 9,
+   "reverse": 10,
+   "rotate": 10,
+   "slower": 11
+  }
+ },
+ "codex": {
+  "n": 18,
+  "calls_for_actions": 34,
+  "actions": {
+   "D": 3,
+   "M": 20,
+   "R": 5,
+   "X": 2,
+   "S": 2,
+   "L": 2
+  },
+  "changed": 14,
+  "success": 18,
+  "false": 0,
+  "frames": 70,
+  "by_condition": {
+   "memory": 13,
+   "mixed": 14,
+   "nominal": 9,
+   "reverse": 10,
+   "rotate": 12,
+   "slower": 12
+  }
+ },
+ "fixed": {
+  "n": 18,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 18,
+  "false": 0,
+  "frames": 74,
+  "by_condition": {
+   "memory": 17,
+   "mixed": 14,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 11,
+   "slower": 14
+  }
+ },
+ "matrix": {
+  "n": 18,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 18,
+  "false": 0,
+  "frames": 67,
+  "by_condition": {
+   "memory": 14,
+   "mixed": 13,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 9,
+   "slower": 13
+  }
+ },
+ "rule": {
+  "n": 18,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 18,
+  "false": 0,
+  "frames": 70,
+  "by_condition": {
+   "memory": 16,
+   "mixed": 13,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 10,
+   "slower": 13
+  }
+ }
+}

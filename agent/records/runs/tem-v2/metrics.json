@@ -1,0 +1,91 @@
+{
+ "bank": {
+  "n": 18,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 18,
+  "false": 0,
+  "frames": 65,
+  "by_condition": {
+   "memory": 12,
+   "mixed": 13,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 10,
+   "slower": 12
+  }
+ },
+ "fixed": {
+  "n": 18,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 18,
+  "false": 0,
+  "frames": 74,
+  "by_condition": {
+   "memory": 17,
+   "mixed": 14,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 11,
+   "slower": 14
+  }
+ },
+ "joint": {
+  "n": 18,
+  "calls_for_actions": 29,
+  "actions": {
+   "M": 19,
+   "B": 5,
+   "L": 5
+  },
+  "changed": 10,
+  "success": 18,
+  "false": 0,
+  "frames": 66,
+  "by_condition": {
+   "memory": 10,
+   "mixed": 13,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 11,
+   "slower": 14
+  }
+ },
+ "matrix": {
+  "n": 18,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 18,
+  "false": 0,
+  "frames": 67,
+  "by_condition": {
+   "memory": 14,
+   "mixed": 13,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 9,
+   "slower": 13
+  }
+ },
+ "minrisk": {
+  "n": 18,
+  "calls_for_actions": 0,
+  "actions": {},
+  "changed": 0,
+  "success": 18,
+  "false": 0,
+  "frames": 63,
+  "by_condition": {
+   "memory": 10,
+   "mixed": 13,
+   "nominal": 9,
+   "reverse": 9,
+   "rotate": 10,
+   "slower": 12
+  }
+ }
+}

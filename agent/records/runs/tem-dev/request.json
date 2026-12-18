@@ -1,0 +1,13 @@
+{
+ "task": "tem",
+ "seed": 212612,
+ "noise": 77312,
+ "n": 3,
+ "arms": [
+  "fixed",
+  "matrix",
+  "rule",
+  "codex",
+  "claude"
+ ]
+}

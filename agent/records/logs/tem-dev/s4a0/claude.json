@@ -1,0 +1,16 @@
+{
+ "utc": "2026-12-18T00:23:30+00:00",
+ "provider": "claude",
+ "model": [
+  "claude-opus-5-5"
+ ],
+ "seconds": 11.88,
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 383
+ },
+ "request": "You are an online decision policy for local scientific replays only. No tools, file access, web, code execution or real instruments. Use only this supplied state. You control a simulated specimen stage after each new observation. Minimize frames to norm(q)<0.10 while avoiding oscillation and failures. Budget 8 frames. q is measured 2D residual tilt in degrees. A command u changes it by approximately +u but motion may be rotated, slow, lagged, or have a reversal deadband. last = previous actual command. gain,turn (degrees) and lag are one-step estimates from the last measured shift. fitLag is estimated jointly with the coupled matrix. Feedback noisy at ~0.02 degrees plus ~5% motion noise. Choose one exact action per case: M=online coupled ridge matrix with lag (strong prior default); F=direct -q; R=undo measured rotation and gain; L=compensate one-step lag; S=correct scalar gain; D=compensate ~0.095 deadband on reversal; X=1.12 times M. Commands capped at 3 degrees. Aim for one step to target. The numeric action is already computed. Use different decisions where warranted.\n\nCurrent step 4. Cases:\n{\"0\":{\"q\":[-0.082,-0.012],\"last\":[0.073,-0.047],\"gain\":0.5,\"turn\":-22.9,\"lag\":0.21,\"fitLag\":0.02,\"actions\":{\"M\":[0.075,0.013],\"F\":[0.082,0.012],\"R\":[0.142,0.086],\"L\":[0.085,0.028],\"D\":[0.082,0.107],\"S\":[0.165,0.024],\"X\":[0.084,0.015]}},\"1\":{\"q\":[-0.098,0.046],\"last\":[0.026,-0.045],\"gain\":0.5,\"turn\":-22.9,\"lag\":0.24,\"fitLag\":0.18,\"actions\":{\"M\":[0.139,-0.061],\"F\":[0.098,-0.046],\"R\":[0.215,-0.008],\"L\":[0.121,-0.046],\"D\":[0.098,-0.046],\"S\":[0.195,-0.091],\"X\":[0.156,-0.068]}},\"3\":{\"q\":[0.145,0.034],\"last\":[-1.082,0.158],\"gain\":0.5,\"turn\":-0.7,\"lag\":0.36,\"fitLag\":0.36,\"actions\":{\"M\":[0.33,-0.145],\"F\":[-0.145,-0.034],\"R\":[-0.289,-0.072],\"L\":[0.38,-0.142],\"D\":[-0.145,-0.129],\"S\":[-0.29,-0.069],\"X\":[0.369,-0.163]}},\"10\":{\"q\":[-0.136,0.026],\"last\":[-1.724,0.54],\"gain\":0.5,\"turn\":6.3,\"lag\":0.27,\"fitLag\":0.2,\"actions\":{\"M\":[0.759,-0.25],\"F\":[0.136,-0.026],\"R\":[0.264,-0.081],\"L\":[0.809,-0.231],\"D\":[0.231,-0.121],\"S\":[0.272,-0.052],\"X\":[0.85,-0.28]}}}\nReturn only compact JSON {\"choices\":{\"id\":\"letter\",...},\"note\":\"single short policy summary in English\"}. Keys must be the exact case IDs. One single allowed uppercase letter per case. Include every ID. No markdown or tool use.",
+ "request_sha256": "ef54aa8d3eb7f61c6faf11478a43eaa056d7dfd1692a909b9ca1bdcd9bbe9905",
+ "answer": "{\"choices\":{\"0\":\"M\",\"1\":\"M\",\"3\":\"M\",\"10\":\"M\"},\"note\":\"Use the coupled lag-aware matrix M for all cases. Case 0 is already within tolerance, so M gives a small trim. In cases 3 and 10, M offsets pending lagged motion from the large previous reversal, which naive F/R/S would miss. Case 1 is slow, and M's gain-corrected step should reach the target without the overshoot risk of X.\"}",
+ "answer_sha256": "4386a3e856a07f52f78434859b5c0cc666924f1015733702aab289e34b6338d2"
+}

@@ -1,0 +1,99 @@
+1
+00:00:01,042 --> 00:00:04,125
+How many images does it take to align a crystal?
+
+2
+00:00:04,333 --> 00:00:10,083
+Every time the microscope stage tilts, the next image tells us how far it actually moved.
+
+3
+00:00:10,250 --> 00:00:12,875
+We gave a language agent that feedback.
+
+4
+00:00:13,750 --> 00:00:18,792
+In a diffraction pattern, Kikuchi bands help us locate the crystal axis.
+
+5
+00:00:19,000 --> 00:00:22,333
+We combine a reference atlas with a fit to the bands.
+
+6
+00:00:22,500 --> 00:00:26,542
+The result is a proposed correction along two tilt axes.
+
+7
+00:00:27,458 --> 00:00:33,042
+We tested perception on seventeen labeled
+patterns, holding out one region at a time.
+
+8
+00:00:33,208 --> 00:00:36,667
+The combined estimate improved the first axis.
+
+9
+00:00:36,875 --> 00:00:40,417
+On the second, the band fit alone was more accurate.
+
+10
+00:00:41,292 --> 00:00:45,000
+Now we switch to a virtual stage with its own detector.
+
+11
+00:00:45,167 --> 00:00:50,875
+A matrix controller learns coupling and lag.
+Other tools predict the error after each move.
+
+12
+00:00:51,083 --> 00:00:55,417
+Claude Code and Codex take turns selecting a bounded command.
+
+13
+00:00:56,292 --> 00:01:01,333
+Here is trial thirty-nine. Some motion carries over from the previous command.
+
+14
+00:01:01,542 --> 00:01:06,375
+On frame three, Codex chooses the smaller move to compensate for lag.
+
+15
+00:01:06,542 --> 00:01:11,292
+The next image confirms alignment. The matrix alone took six frames.
+
+16
+00:01:12,167 --> 00:01:18,000
+That advantage can reverse. In a mixed fault,
+the agent took seven frames instead of three.
+
+17
+00:01:18,208 --> 00:01:21,833
+We tested twelve new starts under six types of motion.
+
+18
+00:01:22,000 --> 00:01:26,708
+Every controller aligned all seventy-two trials without a false stop.
+
+19
+00:01:27,583 --> 00:01:33,042
+The matrix used two hundred eighty-four frames. The language agent saved nineteen.
+
+20
+00:01:33,250 --> 00:01:38,458
+We then let a simple rule pick the smallest predicted error from the same choices.
+
+21
+00:01:38,625 --> 00:01:40,833
+That saved another ten frames.
+
+22
+00:01:41,750 --> 00:01:45,083
+We recommend the minimum-risk rule for the simulator.
+
+23
+00:01:45,250 --> 00:01:51,208
+The agent's choices are available for inspection,
+including the moves that cost extra frames.
+
+24
+00:01:51,417 --> 00:01:56,292
+Physical alignment still depends on better estimates of the crystal axis.

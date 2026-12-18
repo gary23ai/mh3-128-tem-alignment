@@ -1,0 +1,21 @@
+{
+ "task": "tem",
+ "seed": 212612,
+ "noise": 77312,
+ "n": 3,
+ "bank": true,
+ "arms": [
+  "fixed",
+  "matrix",
+  "bank",
+  "minrisk",
+  "joint"
+ ],
+ "turns": {
+  "2": "claude",
+  "3": "codex",
+  "4": "claude",
+  "5": "codex"
+ },
+ "guide": "Round 2. B = pooled physical response model estimated from ALL moves. predicted_error gives posterior expected residual degrees for each proposal under a limited family of plausible dynamics fitted to observations. recent lists pre-move residuals and executed commands. Treat M as default. Prefer B or another option if it gives a materially lower predicted error (>0.04) or brings a marginal case inside tolerance with good evidence. No D based on a single reversal. Avoid changing expert on weak noisy evidence. If M residual already well under .1 keep M."
+}
