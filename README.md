@@ -4,6 +4,8 @@ Guangyao Chen and Wenhao Yuan · ML for Microscopy Hackathon 3 · Challenge 1.28
 
 [Paper](https://gary23ai.github.io/mh3-128-tem-alignment/Paper.pdf) · [Video with English captions](https://gary23ai.github.io/mh3-128-tem-alignment/) · [Sources and data](SOURCES.md)
 
+[Audit individual reviews and sign warnings](sprint/README.md) with **python sprint/audit.py**. In a post hoc check, the lower displayed mean risk matched 32/32 recorded choices. A separate interval warning on recorded patterns withheld every beta direction and still retained one wrong alpha direction.
+
 ## Revised study with a learned response model
 
 Run **python revision/audit.py** to verify Table 1 and the six response groups in Figure 2 from recorded observations, using the standard library. With the dependencies below, **python revision/runner.py** replays all commands on the simulator, fits the response prior and checks each bounded review. No model credentials or instrument access are needed.
