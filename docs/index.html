@@ -8,8 +8,8 @@ label{display:block;color:var(--sub);font-size:14px;margin:20px 0 5px}select,but
 </style></head><body><main><header>ML for Microscopy Hackathon 3 &nbsp; / &nbsp; 1.28</header>
 <h1>An LLM Agent for Simulated TEM Tilt Alignment</h1><p>Guangyao Chen &nbsp;·&nbsp; Wenhao Yuan &nbsp; / &nbsp; 17 December 2026</p>
 <nav><a href="#explore">Explore the results ↓</a><a href="Paper.pdf?v=3">Paper</a><a href="https://github.com/gary23ai/mh3-128-tem-alignment">Code and data sources</a><a href="Replay.html">Earlier decision replay</a></nav>
-<video controls playsinline preload="metadata" src="Presentation.mp4?v=3" aria-label="Narrated presentation, 118 seconds"><track kind="captions" src="Captions.vtt?v=3" label="English" srclang="en"></video>
-<nav><a href="Presentation.mp4?v=3">Download video</a><a href="Captions.srt?v=3" download>English subtitles</a><a href="https://github.com/gary23ai/mh3-128-tem-alignment/tree/main/sprint">Reproduce the analysis</a></nav>
+<video controls playsinline preload="metadata" src="Presentation.mp4?v=4" aria-label="Narrated presentation, 118 seconds"><track kind="captions" src="Captions.vtt?v=3" label="English" srclang="en"></video>
+<nav><a href="Presentation.mp4?v=4">Download video</a><a href="Captions.srt?v=3" download>English subtitles</a><a href="https://github.com/gary23ai/mh3-128-tem-alignment/tree/main/sprint">Reproduce the analysis</a></nav>
 <section id="explore"><div class="over">Interactive results &nbsp; / &nbsp; 1.28</div><h2>Would you change the command?</h2>
 <p>A numerical model proposes a move. Claude can choose it or a bounded fallback. Look at the two predicted mean residuals, then compare your decision with the logged choice. Values are in degrees.</p><label for="select">Inspect a review event</label><select id="select"></select>
 <div id="metric"></div><div id="bars"></div><div id="samples"></div><div id="choice"></div><div id="outcome" aria-live="polite"></div><p><small>Across 96 virtual trials the baseline needed 355 images, the learned model 335 and selective review 333. A post hoc smaller-mean rule matches all 32 recorded choices. Its behavior on new trials remains untested.</small></p>
