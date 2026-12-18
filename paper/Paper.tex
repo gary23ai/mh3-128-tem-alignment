@@ -1,0 +1,50 @@
+\def\titlewidth{.98}
+\input{style}
+\first{1.28}{An LLM Agent for Simulated TEM Tilt Alignment}{When a specimen stage lags or rotates a tilt command, the next diffraction image reveals how the stage responded. We estimate tilt on 17 recorded patterns and separately test a bounded agent in a virtual transmission electron microscope (TEM). A controller that learns six responses from development trajectories required 335 frames over 96 trials, compared with 355 for a minimum-risk baseline. Selective review by a large language model (LLM) reduced the count to 333. All three policies aligned every trial. The agent changed one of 32 decisions, and the learned controller lost accuracy under unfamiliar combinations of stage dynamics.}
+\secx{1\quad Introduction}
+A wrong move can arise from a misidentified pole or from an inaccurate model of stage motion. We evaluate the first error on recorded images and isolate the second with repeated simulation from matched starts. Our control experiment asks when an agent can improve a move already selected by a numerical model.
+\concept{The image updates a distribution over stage responses. The upper path executes the numerical proposal directly. Only ambiguous moves enter the two-command review. The next image closes the loop.}
+\secx{2\quad Methods}
+\partx{Pole estimation}For AlGaAs/GaAs near [110]~\cite{data}, we combine atlas matching with a joint fit of Kikuchi bands from Radon peaks~\cite{bands}. With a usable atlas we retain its $\alpha$ estimate and substitute the band estimate of $\beta$ beyond $2^\circ$ if it passes the outlier test. Weak or conflicting matches can trigger abstention. We subtract the estimated tilt from the on-axis setting. The simulator uses a separate line-crossing detector.
+\partx{Motion inference}Let $q_t$ denote measured pole offset and $u_t$ the requested tilt. Using three development starts, we fit one regularized model~\cite{ridge} per response group. A model predicts
+\begin{equation}
+\Delta_j(u)= (I+B_j)u+\lambda_j(u_{t-1}-u)-d_j\,\mathrm{sign}(u)\,\mathbf{1}\{u\odot u_{t-1}<0\}.
+\end{equation}
+The terms represent cross-axis coupling, lag and reversal loss, with the last term applied by component. We approximate missing terminal offsets at successful stops by zero with reduced weight. At test time we update weights $w_j$ using a heavy-tailed likelihood of measured shifts under each model~\cite{bma}. Neither the response label nor true tilt is exposed to the policy.
+\partx{Action selection}We augment the original command menu with inverses of the mean response and the three most probable models. For residual $e_j=\|q_t+\Delta_j(u)\|_2$ we minimize
+\begin{equation}
+0.40\,\mathbb{E}_w[e]+0.12\,Q_{0.8,w}(e)+0.19\bigl(1-\mathbb{E}_w[\exp(-e^2/(2s^2))]\bigr),
+\quad s=0.075+0.014\|u\|_2 .
+\end{equation}
+
+\nextpage
+The weighted quantile penalizes large errors. The last term favors moves near the stop region. The baseline evaluates the original menu under a broad prior and minimizes the expected residual.
+\partx{Agent review}Following the observation and action cycle of ReAct~\cite{react}, we let Claude Code choose between the learned proposal and a broad-prior alternative. Review requires one to three observed moves, maximum posterior weight below 0.925 and command disagreement above $0.075^\circ$. The agent sees measured offsets, the previous command and model risk summaries. It cannot stop the episode or issue a new command. All moves are bounded by $3^\circ$.
+\secx{3\quad Experiments}
+\partx{Recorded patterns}Four held-out regions keep repeated tilts together. On 17 labeled frames, mean absolute errors before abstention were $0.932^\circ$ and $0.366^\circ$ for $\alpha$ and $\beta$, versus $1.131^\circ$ and $0.239^\circ$ for bands alone. We calibrate nominal 90\% intervals from the largest residual per training tilt. Coverage was only 71\% and 65\%, respectively. Five of 14 $\beta$ corrections above $0.25^\circ$ had the wrong sign. The rule withheld one labeled and one unlabeled correction.
+\partx{Unknown tilts}For the 23:33:54 pattern, the joint fit returned a pole offset of $(90.95,-83.86)$ pixels. The estimated corrections were $-2.54^\circ\pm1.28^\circ$ and $-1.30^\circ\pm0.33^\circ$ for $\alpha$ and $\beta$. The 23:32:22 pattern failed the atlas check. These are predictions without ground truth.
+\partx{Virtual stage}Each trial permits eight frames. Measured error below $0.10^\circ$ triggers a stop, which requires true error at most $0.15^\circ$ for success. On the original 72 trials, a fitted matrix used 284 frames, alternating Codex and Claude used 265 and minimum expected residual used 255. We reproduced the latter frame count for every trial and used it as the comparator on new starts.
+\tcap{1}{Frames for two new sets of eight starts crossed with six responses. Each policy aligned all 96 trials with no false stops. The protected variant was introduced after the first set.}
+{\centering\small\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Control policy & Set A & Set B & Total & Frames per trial\\\midrule
+Minimum risk &170&185&355&3.70\\
+Learned response &163&172&335&3.49\\
+Learned response with LLM &161&172&\textbf{333}&\textbf{3.47}\\
+Protected numerical variant &160&179&339&3.53\\\bottomrule
+\end{tabular*}\par}
+\plot{Frames by response across both sets. The two frames saved by language review came from one lag trajectory. Slower motion and mixed dynamics account for most of the numerical gain.}
+\partx{Attribution}The agent changed one of 16 choices in set A and none of 16 in set B. Against minimum risk, the reviewed policy required fewer frames in 29 trials and more in 12. Resampling starts with their six responses 20,000 times~\cite{boot}, the 95\% intervals for frames saved per trial were $[-0.042,0.479]$ in A and $[0.146,0.396]$ in B. The incremental effect of language review did not repeat.
+\secx{4\quad Transfer limits}
+With noisy direct pole observations and randomized combinations of gain, rotation, lag and backlash, the learned policy succeeded in 141 of 144 trials versus 144 for minimum risk. We added a fallback when posterior support was weak or past motion was incompatible with all models. On a fresh randomized panel, fallback and minimum risk each used 620 frames and succeeded 143 times. This proxy omits image formation. Physical use would require reliable sign estimates and recalibrated uncertainty.
+
+\refs
+\input{1.28-data}
+\bibitem{bands} Y. Han, R. Li, Y. Zeng, and M. Liu. \href{https://doi.org/10.1111/jmi.13079}{Automatic detection of Kikuchi bands based on Radon transform and PPHT}. \textit{J. Microsc.}, 285, 95--111, 2022.
+\bibitem{ridge} A. E. Hoerl and R. W. Kennard. \href{https://doi.org/10.1080/00401706.1970.10488634}{Ridge regression: Biased estimation for nonorthogonal problems}. \textit{Technometrics}, 12(1), 55--67, 1970.
+\bibitem{bma} J. A. Hoeting, D. Madigan, A. E. Raftery, and C. T. Volinsky. \href{https://doi.org/10.1214/ss/1009212519}{Bayesian model averaging: A tutorial}. \textit{Statistical Science}, 14(4), 382--417, 1999, with discussion.
+\bibitem{react} S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao. \href{https://arxiv.org/abs/2210.03629}{ReAct: Synergizing reasoning and acting in language models}. \textit{ICLR}, 2023.
+\input{bootstrap}
+\finish
+
+
+

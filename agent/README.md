@@ -1,14 +1,16 @@
 # An LLM Agent for Simulated TEM Tilt Alignment
 
-## Review the experiment
+## Initial study with 72 held-out trajectories
 
-Run python agent/audit.py with Python 3.11+ from the extracted directory. It verifies prompt and response hashes, choice sets, execution and paired comparisons using the standard library. Run python agent/paper.py to check Table 1. Open agent/Replay.html locally for the per-step decisions. No account, model calls, hardware or network access is needed for these checks.
+The [revised study](../revision/README.md) uses two new groups of 48 trajectories each.
+
+Run python agent/audit.py with Python 3.11+ from the extracted directory. It verifies prompt and response hashes, choice sets, execution and paired comparisons using the standard library. Run python agent/paper.py to check the initial 72-trial comparison. The revised paper uses revision/audit.py for Table 1 and Figure 2. Open agent/Replay.html locally for the per-step decisions. No account, model calls, hardware or network access is needed for these checks.
 
 The first round tested separate controllers. Round two used the refined prompts and alternated models. The test uses new initial positions with the refined settings. See records/runs for requests, state batches, executed actions and results. See records/logs for anonymized case IDs and exact numerical prompts and replies. One request can contain multiple trajectories. Counts include 204 recorded action selections across all three rounds. A trace is evidence of a particular run. Independently sampled model replies may differ.
 
 Run the original pipeline first and check results/v2.json. M is the fitted matrix, F direct, R rotation and gain, L lag, D deadband, S scalar gain, X scaled matrix and B the weighted response. The risk baseline chooses the smallest predicted residual among the same options. The geometric twin uses a different reader from the experimental images.
 
-From the extracted root, python agent/agent_evidence.py agent/records/runs . regenerates the quantitative figure with NumPy and Matplotlib. With Node installed, node agent/ui_check.cjs agent/Replay.html checks every recorded step against a minimal DOM.
+From the extracted root, python agent/agent_evidence.py agent/records/runs . regenerates the initial study figure with NumPy and Matplotlib. With Node installed, node agent/ui_check.cjs agent/Replay.html checks every recorded step against a minimal DOM.
 
 ## Optional fresh run on Windows
 

@@ -1,0 +1,282 @@
+{
+  "replay": {
+    "images": 72,
+    "end": 72,
+    "start": 72,
+    "seed": 72
+  },
+  "locked": {
+    "minrisk": {
+      "n": 48,
+      "images": 170,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 0,
+      "changed": 0,
+      "win_tie_loss": [
+        0,
+        48,
+        0
+      ],
+      "delta_ci_per_episode": [
+        0.0,
+        0.0
+      ],
+      "delta_by_start": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stop": {
+      "n": 48,
+      "images": 163,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 0,
+      "changed": 0,
+      "win_tie_loss": [
+        14,
+        26,
+        8
+      ],
+      "delta_ci_per_episode": [
+        -0.4583,
+        0.1042
+      ],
+      "delta_by_start": [
+        -2,
+        -3,
+        -6,
+        1,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "review": {
+      "n": 48,
+      "images": 161,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 16,
+      "changed": 1,
+      "win_tie_loss": [
+        14,
+        27,
+        7
+      ],
+      "delta_ci_per_episode": [
+        -0.4792,
+        0.0417
+      ],
+      "delta_by_start": [
+        -2,
+        -3,
+        -6,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "guard": {
+      "n": 48,
+      "images": 160,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 0,
+      "changed": 0,
+      "win_tie_loss": [
+        11,
+        33,
+        4
+      ],
+      "delta_ci_per_episode": [
+        -0.4375,
+        -0.0208
+      ],
+      "delta_by_start": [
+        -2,
+        -2,
+        -5,
+        -2,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "review_vs_stop": {
+      "n": 48,
+      "images": 161,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 16,
+      "changed": 1,
+      "win_tie_loss": [
+        1,
+        47,
+        0
+      ],
+      "delta_ci_per_episode": [
+        -0.125,
+        0.0
+      ],
+      "delta_by_start": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ]
+    }
+  },
+  "confirm": {
+    "minrisk": {
+      "n": 48,
+      "images": 185,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 0,
+      "changed": 0,
+      "win_tie_loss": [
+        0,
+        48,
+        0
+      ],
+      "delta_ci_per_episode": [
+        0.0,
+        0.0
+      ],
+      "delta_by_start": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stop": {
+      "n": 48,
+      "images": 172,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 0,
+      "changed": 0,
+      "win_tie_loss": [
+        15,
+        28,
+        5
+      ],
+      "delta_ci_per_episode": [
+        -0.3958,
+        -0.1458
+      ],
+      "delta_by_start": [
+        -1,
+        0,
+        -1,
+        -3,
+        -1,
+        -1,
+        -3,
+        -3
+      ]
+    },
+    "review": {
+      "n": 48,
+      "images": 172,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 16,
+      "changed": 0,
+      "win_tie_loss": [
+        15,
+        28,
+        5
+      ],
+      "delta_ci_per_episode": [
+        -0.3958,
+        -0.1458
+      ],
+      "delta_by_start": [
+        -1,
+        0,
+        -1,
+        -3,
+        -1,
+        -1,
+        -3,
+        -3
+      ]
+    },
+    "guard": {
+      "n": 48,
+      "images": 179,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 0,
+      "changed": 0,
+      "win_tie_loss": [
+        10,
+        33,
+        5
+      ],
+      "delta_ci_per_episode": [
+        -0.25,
+        0.0
+      ],
+      "delta_by_start": [
+        -1,
+        0,
+        -1,
+        -1,
+        1,
+        0,
+        -3,
+        -1
+      ]
+    },
+    "review_vs_stop": {
+      "n": 48,
+      "images": 172,
+      "success": 48,
+      "false_stops": 0,
+      "reviews": 16,
+      "changed": 0,
+      "win_tie_loss": [
+        0,
+        48,
+        0
+      ],
+      "delta_ci_per_episode": [
+        0.0,
+        0.0
+      ],
+      "delta_by_start": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

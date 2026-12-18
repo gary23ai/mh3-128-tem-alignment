@@ -1,0 +1,1 @@
+Run pdflatex -no-shell-escape Paper.tex twice in this directory with newtx, microtype and booktabs installed. The schematic is in ../docs/Framework.png. The second figure uses measured experiment scores. The final PDF is in ../docs/Paper.pdf.

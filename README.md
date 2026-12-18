@@ -4,11 +4,28 @@ Guangyao Chen and Wenhao Yuan · ML for Microscopy Hackathon 3 · Challenge 1.28
 
 [Paper](https://gary23ai.github.io/mh3-128-tem-alignment/Paper.pdf) · [Video with English captions](https://gary23ai.github.io/mh3-128-tem-alignment/) · [Sources and data](SOURCES.md)
 
+## Revised study with a learned response model
+
+Run **python revision/audit.py** to verify Table 1 and the six response groups in Figure 2 from recorded observations, using the standard library. With the dependencies below, **python revision/runner.py** replays all commands on the simulator, fits the response prior and checks each bounded review. No model credentials or instrument access are needed.
+
+| Controller | First 48 trials | Second 48 trials | Total images |
+| --- | ---: | ---: | ---: |
+| Minimum risk | 170 | 185 | 355 |
+| Learned response and stopping cost | 163 | 172 | 335 |
+| Learned response with selective Claude review | 161 | 172 | 333 |
+| Learned response with numerical fallback | 160 | 179 | 339 |
+
+Each policy aligned all 96 trials without a false stop. The learned response saved 20 frames over the original minimum-risk policy. Claude selected the alternative command once in 32 reviews, saving two additional frames in the first batch and none in the second. A separate stress test with unfamiliar actuator responses exposed failures. The simulator provides no evidence of safe operation on a physical stage.
+
+[Methods and reproducibility](revision/README.md) · [Agent decisions, first batch](revision/records/locked-reviews.json) · [Second batch](revision/records/confirm-reviews.json)
+
+## Initial 72-trial study
+
 Claude Code and Codex choose bounded tilt commands using measured motion and estimated residuals. In 72 simulated trials, the agent aligned every trajectory in 265 frames, compared with 284 for the matrix controller and 255 for the minimum-risk rule. We compare all three and separately test pole estimates on 17 recorded patterns. No physical stage was controlled.
 
-Run python agent/audit.py with Python 3.11+ from the extracted directory. It verifies prompt and response hashes, choice sets, execution and paired comparisons using the standard library. Run python agent/paper.py to check Table 1. Open agent/Replay.html locally for the per-step decisions. No account, model calls, hardware or network access is needed for these checks.
+Run python agent/audit.py with Python 3.11+ from the extracted directory. It verifies prompt and response hashes, choice sets, execution and paired comparisons using the standard library. Run python agent/paper.py to check the initial 72-trial comparison. The revised paper uses revision/audit.py for Table 1 and Figure 2. Open agent/Replay.html locally for the per-step decisions. No account, model calls, hardware or network access is needed for these checks.
 
-See agent/README.md for live reproduction and the figure script. The sections below document the earlier numerical pipeline and its separate evaluation sets. Their totals use different starting positions from the new LLM comparison.
+See agent/README.md for live reproduction and the figure script. The sections below document the earlier numerical pipeline and its separate evaluation sets. Their totals use different starting positions from the initial 72-trial LLM comparison.
 
 ---
 

@@ -1,99 +1,97 @@
 1
-00:00:01,042 --> 00:00:04,125
+00:00:00,708 --> 00:00:03,917
 How many images does it take to align a crystal?
 
 2
-00:00:04,333 --> 00:00:10,083
-Every time the microscope stage tilts, the next image tells us how far it actually moved.
+00:00:04,042 --> 00:00:08,042
+A microscope stage can keep moving after a tilt command.
 
 3
-00:00:10,250 --> 00:00:12,875
-We gave a language agent that feedback.
+00:00:08,167 --> 00:00:12,458
+We use the next image to decide whether to trust the next move.
 
 4
-00:00:13,750 --> 00:00:18,792
-In a diffraction pattern, Kikuchi bands help us locate the crystal axis.
+00:00:13,125 --> 00:00:18,042
+Kikuchi bands in this diffraction pattern help locate the crystal axis.
 
 5
-00:00:19,000 --> 00:00:22,333
-We combine a reference atlas with a fit to the bands.
+00:00:18,167 --> 00:00:21,875
+We combine a reference atlas with a fit to those bands.
 
 6
-00:00:22,500 --> 00:00:26,542
-The result is a proposed correction along two tilt axes.
+00:00:22,000 --> 00:00:27,708
+On seventeen recorded patterns, the combination improved only one tilt axis.
 
 7
-00:00:27,458 --> 00:00:33,042
-We tested perception on seventeen labeled
-patterns, holding out one region at a time.
+00:00:28,375 --> 00:00:32,292
+To test control separately, we move to a virtual stage.
 
 8
-00:00:33,208 --> 00:00:36,667
-The combined estimate improved the first axis.
+00:00:32,417 --> 00:00:37,542
+We learn six motion models from earlier trials, including lag and backlash.
 
 9
-00:00:36,875 --> 00:00:40,417
-On the second, the band fit alone was more accurate.
+00:00:37,667 --> 00:00:42,292
+Each new image tells us which models still fit the observed motion.
 
 10
-00:00:41,292 --> 00:00:45,000
-Now we switch to a virtual stage with its own detector.
+00:00:42,958 --> 00:00:48,500
+Our controller ranks bounded moves by
+predicted error and the risk of missing alignment.
 
 11
-00:00:45,167 --> 00:00:50,875
-A matrix controller learns coupling and lag.
-Other tools predict the error after each move.
+00:00:48,625 --> 00:00:53,417
+When models disagree early, a language agent can review two options.
 
 12
-00:00:51,083 --> 00:00:55,417
-Claude Code and Codex take turns selecting a bounded command.
+00:00:53,542 --> 00:00:56,333
+Only the image test can stop the stage.
 
 13
-00:00:56,292 --> 00:01:01,333
-Here is trial thirty-nine. Some motion carries over from the previous command.
+00:00:57,000 --> 00:01:01,458
+In this trial, the stage still carries momentum from the first command.
 
 14
-00:01:01,542 --> 00:01:06,375
-On frame three, Codex chooses the smaller move to compensate for lag.
+00:01:01,583 --> 00:01:06,167
+Claude chooses the smaller correction, matching the original controller.
 
 15
-00:01:06,542 --> 00:01:11,292
-The next image confirms alignment. The matrix alone took six frames.
+00:01:06,292 --> 00:01:11,292
+That choice takes three images to align. The learned proposal takes five.
 
 16
-00:01:12,167 --> 00:01:18,000
-That advantage can reverse. In a mixed fault,
-the agent took seven frames instead of three.
+00:01:12,000 --> 00:01:17,083
+We ran ninety-six simulations in two batches, each with eight new starts.
 
 17
-00:01:18,208 --> 00:01:21,833
-We tested twelve new starts under six types of motion.
+00:01:17,208 --> 00:01:22,250
+Learning the stage response saved twenty frames over the original controller.
 
 18
-00:01:22,000 --> 00:01:26,708
-Every controller aligned all seventy-two trials without a false stop.
+00:01:22,375 --> 00:01:26,625
+Agent review saved two more. Every trial reached alignment.
 
 19
-00:01:27,583 --> 00:01:33,042
-The matrix used two hundred eighty-four frames. The language agent saved nineteen.
+00:01:27,292 --> 00:01:31,667
+Out of thirty-two reviews, the agent changed just one command.
 
 20
-00:01:33,250 --> 00:01:38,458
-We then let a simple rule pick the smallest predicted error from the same choices.
+00:01:31,792 --> 00:01:38,875
+In a separate test with unfamiliar motion and simplified
+sensing, the learned controller missed three targets.
 
 21
-00:01:38,625 --> 00:01:40,833
-That saved another ten frames.
+00:01:39,000 --> 00:01:42,333
+A fallback matched the baseline in another stress test.
 
 22
-00:01:41,750 --> 00:01:45,083
-We recommend the minimum-risk rule for the simulator.
+00:01:43,000 --> 00:01:47,083
+Our strongest result comes from learning how the stage responds.
 
 23
-00:01:45,250 --> 00:01:51,208
-The agent's choices are available for inspection,
-including the moves that cost extra frames.
+00:01:47,208 --> 00:01:51,542
+We keep the agent for uncertain decisions and record each choice.
 
 24
-00:01:51,417 --> 00:01:56,292
-Physical alignment still depends on better estimates of the crystal axis.
+00:01:51,667 --> 00:01:56,708
+Before a physical trial, we still need better estimates of both tilt axes.

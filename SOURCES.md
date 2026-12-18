@@ -20,10 +20,18 @@ The main estimate retains the atlas and joint band check, with band-only beta er
 
 Run python check_learning.py for a quick check of the archived learning results, using only the standard library. See [the implementation, controls and limitations](extension/README.md). Run bash learn.sh with the same data path after the main analysis.
 
-## Language agent experiment
+## Initial language agent experiment
 
 Claude Code and Codex choose bounded tilt commands using measured motion and estimated residuals. In 72 simulated trials, the agent aligned every trajectory in 265 frames, compared with 284 for the matrix controller and 255 for the minimum-risk rule. We compare all three and separately test pole estimates on 17 recorded patterns. No physical stage was controlled.
 
 Claude Code and Codex selected candidate actions in the archived decision runs. See agent/README.md for the protocol and provider details. Related work includes S. Yao et al., [ReAct](https://arxiv.org/abs/2210.03629), ICLR 2023. The controller uses discrete responses and does not require reasoning transcripts.
 
 Controller model providers are [Anthropic](https://claude.com/product/claude-code) and [OpenAI](https://openai.com/codex/). Archived decisions can be verified without a subscription.
+
+## Learned response and selective review revision
+
+The revised Table 1 and Figure 2 both use [new virtual observations](revision/records/) indexed by actuator response and starting position. [The audit](revision/audit.py) groups these observations by batch and actuator. The six response models are fitted from the team's earlier [development trajectories](agent/records/runs/tem-v2/results.json). The new trials reuse the simulated reader and calibration from this repository. Each test uses new starts with the same six actuator types.
+
+The selective decisions in [batch one](revision/records/locked-reviews.json) and [batch two](revision/records/confirm-reviews.json) used Anthropic [Claude Code](https://claude.com/product/claude-code) with the logged model identifier claude-opus-5-5. The decision files contain the numerical view and bounded response for each requested choice. The [method description](revision/README.md) specifies the review criterion. The initial joint Codex and Claude study remains separately available under agent/.
+
+Conceptual references include [OpenAI's public description of Skydive](https://openai.com/index/meet-skydive/) for interactive feedback and [Meta's mbrl-lib](https://github.com/facebookresearch/mbrl-lib) for ensemble-based planning. The response fitting and discrete control rules here are our own implementation. Neither system is required to run the analysis.
